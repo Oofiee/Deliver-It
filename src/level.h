@@ -47,14 +47,14 @@ struct Level {
 inline Level makeLevel(int n) {
     Level L;
     if (n == 0) {
-        L.name = "Level 1: Training HQ"; L.timeLimit = 120;
+        L.name = "Level 1: Training HQ"; L.timeLimit = 60;
         L.plats = {{0,0,0,8,8,NORMAL}, {0,0,10,6,8,NORMAL}, {0,1,19,6,6,NORMAL},
                    {0,1,27,6,6,CHECKPOINT}, {0,1,37,14,8,NORMAL}};
         L.gates = {{0,0,10,6,OR,0,1}, {0,1,28,6,AND,0,1}};
         L.addPack(0,-2,2); L.addPack(1,2,2);
         L.houses = {{{-4,1,39},0,1,0}, {{4,1,39},1,1,0}};
     } else if (n == 1) {
-        L.name = "Level 2: Ice"; L.timeLimit = 180;
+        L.name = "Level 2: Ice"; L.timeLimit = 90;
         L.plats = {{0,0,0,10,8,NORMAL}, {0,0,10,6,8,SLIPPERY}, {0,.5f,17.5f,3,3,BRITTLE},
                    {2,1,22.5f,3,3,BRITTLE}, {0,1,29,8,6,CHECKPOINT}, {0,2,37,4,6,SLIPPERY},
                    {-2,2,44,3,3,BRITTLE}, {0,2,52,16,8,NORMAL}};
@@ -62,7 +62,7 @@ inline Level makeLevel(int n) {
         L.addPack(0,-3,2); L.addPack(1,0,2); L.addPack(2,3,2);
         L.houses = {{{-5,2,54},0,1,0}, {{0,2,54},1,1,0}, {{5,2,54},2,1,0}};
     } else {
-        L.name = "Level 3: Fire"; L.timeLimit = 330;
+        L.name = "Level 3: Fire"; L.timeLimit = 180;
         L.plats = {{0,0,0,12,8,NORMAL}, {0,.5f,8,4,4,ALTERNATING}, {0,1,14,4,4,ALTERNATING},
                    {0,1,21.5f,12,7,CHECKPOINT}, {0,1,29.5f,4,4,MOVING}, {0,1,37.5f,12,8,NORMAL},
                    {0,1.5f,46,4,4,ALTERNATING}, {0,2,54.5f,16,8,NORMAL}};
