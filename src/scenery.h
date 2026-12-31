@@ -32,6 +32,10 @@ inline void drawScenery(int level, float t, Shader& sh, bool lit) {
         float x = (i*37)%81 - 40.f, z = (i*53)%97 - 20.f, y = (i*29)%31 - 8.f;
         if (level == 1) y = 22 - std::fmod(y + 8 + t*2, 31.f);
         if (level == 2) y = std::fmod(y + 8 + t*2.5f, 31.f) - 10;
+        if (level == 0) {   // each star pulses at its own offset
+            float glow = 0.55f + 0.45f * std::sin(t * 3 + i * 1.7f);
+            glColor3f(glow, glow, glow);
+        }
         glVertex3f(x, y, z);
     }
     glEnd();
