@@ -20,7 +20,7 @@ const int PADMAP[ACTION_COUNT] = {
     -1,-1,-1,-1,
     GLFW_GAMEPAD_BUTTON_Y,
     -1
-}
+};
 
 struct Input {
     bool held[ACTION_COUNT] = {}, pressed[ACTION_COUNT] = {};
