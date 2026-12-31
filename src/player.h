@@ -30,9 +30,12 @@ struct Player {
         if (ground >= 0) pos.x += L.plats[ground].dx;   // ride moving platform
         // camera-relative WASD
         Vec3 f{std::sin(yaw), 0, std::cos(yaw)}, r{-f.z, 0, f.x};
-        Vec3 wish = f * float(in.held[FWD] - in.held[BACK]) + r * float(in.held[RIGHT] - in.held[LEFT]);
+        Vec3 wish = f * (float(in.held[FWD] - in.held[BACK]) - in.moveY) + r * (float(in.held[RIGHT] - in.held[LEFT]) + in.moveX);
         float len = std::hypot(wish.x, wish.z);
-        if (len > 0) { wish = wish * (6.0f/len); facing = std::atan2(wish.x, wish.z); }
+        if (len > 0) {
+            wish = wish * (6.0f * std::fmin(len, 1.0f) / len);
+            facing = std::atan2(wish.x, wish.z);
+        }
         bool ice = ground >= 0 && L.plats[ground].kind == SLIPPERY;
         float grip = std::fmin(1.0f, dt * (ice ? 1.5f : 15.0f));
         vel.x += (wish.x - vel.x) * grip;

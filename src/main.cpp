@@ -281,6 +281,8 @@ int main() {
         double x, y; glfwGetCursorPos(win, &x, &y);
         if (g.state == PLAY) {
             g.yaw -= float(x - mx) * 0.003f;
+            g.yaw -= in.lookX * 2.5f * dt;
+            g.pitch += in.lookY * 1.8f * dt;
             g.pitch = std::max(-0.1f, std::min(1.2f, g.pitch + float(y - my) * 0.003f));
         }
         mx = x; my = y;
@@ -305,7 +307,7 @@ int main() {
         if (canRestart && (in.pressed[RESTART] || onButton)) g.restart();
         else if (g.state == TITLE) {
             if (in.pressed[CONFIRM]) { g.money = g.falls = 0; g.load(0); g.state = PLAY; }
-            if (in.pressed[PAUSE]) break;
+            if (glfwGetKey(win,GLFW_KEY_ESCAPE) == GLFW_PRESS) break;
         } else if (g.state == PLAY) {
             if (in.pressed[PAUSE]) g.state = PAUSED;
             else {
